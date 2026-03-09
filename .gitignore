@@ -22,5 +22,5 @@ Thumbs.db
 # === Archivos de sincronización si los usas ===
 .obsidian/sync.json
 
-# === Configuración local de plugins (opcional) ===
-.obsidian/plugins/*/data.json
+# === Grafico ===
+.obsidian/graph.json
