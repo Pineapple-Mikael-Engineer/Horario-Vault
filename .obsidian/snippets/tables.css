@@ -1,0 +1,207 @@
+/* ============================================================
+   OBSIDIAN SNIPPET: tables.css
+   Tablas amplias, espaciosas y visualmente ricas.
+   Las tablas ocupan todo el ancho disponible, con celdas
+   generosas, header destacado y filas con buen contraste.
+   ============================================================ */
+
+.theme-dark {
+  --tb-font:          'Segoe UI', system-ui, sans-serif;
+  --tb-size-header:   0.75rem;
+  --tb-size-cell:     0.95rem;
+  --tb-leading:       1.65;
+
+  /* Colores */
+  --tb-head-bg:       #111827;
+  --tb-head-text:     #93b4d8;
+  --tb-head-accent:   #4f8ef0;
+  --tb-row-odd:       #0f1520;
+  --tb-row-even:      #0b1018;
+  --tb-row-hover:     #1a2540;
+  --tb-cell-text:     #cdd5e0;
+  --tb-cell-first:    #a8c4e8;
+  --tb-border:        #1e2a3e;
+  --tb-border-light:  rgba(255,255,255,0.04);
+  --tb-divider:       #28364e;
+  --tb-shadow:
+    0 8px 32px rgba(0,0,0,0.5),
+    0 2px 8px rgba(0,0,0,0.3);
+
+  --tb-radius:        12px;
+}
+
+/* ══════════════════════════════════════════════
+   WRAPPER — tabla ocupa todo el ancho
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view .table-wrapper {
+  width: 100% !important;
+  overflow-x: auto !important;
+  border-radius: var(--tb-radius) !important;
+  margin: 2.2rem 0 !important;
+  box-shadow: var(--tb-shadow) !important;
+}
+
+.theme-dark .markdown-preview-view .table-wrapper::-webkit-scrollbar { height: 5px; }
+.theme-dark .markdown-preview-view .table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--tb-border);
+  border-radius: 3px;
+}
+
+/* ══════════════════════════════════════════════
+   TABLA BASE
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view table {
+  width: 100% !important;
+  min-width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: var(--tb-radius) !important;
+  overflow: hidden;
+  font-family: var(--tb-font) !important;
+  font-size: var(--tb-size-cell) !important;
+  line-height: var(--tb-leading) !important;
+  border: 1px solid var(--tb-border) !important;
+  margin: 2.2rem 0 !important;
+  table-layout: auto;
+}
+
+/* ══════════════════════════════════════════════
+   ENCABEZADO
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view thead {
+  background: var(--tb-head-bg) !important;
+}
+
+.theme-dark .markdown-preview-view th {
+  background: var(--tb-head-bg) !important;
+  color: var(--tb-head-text) !important;
+  font-size: var(--tb-size-header) !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+  text-align: left !important;
+
+  /* Espaciado generoso */
+  padding: 1.1rem 1.4rem !important;
+
+  border-bottom: 2px solid var(--tb-head-accent) !important;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* Separadores verticales entre columnas del header */
+.theme-dark .markdown-preview-view th + th {
+  border-left: 1px solid var(--tb-border-light) !important;
+}
+
+/* Borde izquierdo de acento en primera columna del header */
+.theme-dark .markdown-preview-view th:first-child {
+  border-left: 3px solid var(--tb-head-accent) !important;
+  padding-left: 1.5rem !important;
+}
+
+/* Indicador visual de orden en header */
+.theme-dark .markdown-preview-view th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--tb-head-accent),
+    transparent 80%
+  );
+  opacity: 0.4;
+}
+
+/* ═══�══════════════════════════════════════════
+   FILAS
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view tbody tr:nth-child(odd) {
+  background: var(--tb-row-odd) !important;
+}
+.theme-dark .markdown-preview-view tbody tr:nth-child(even) {
+  background: var(--tb-row-even) !important;
+}
+.theme-dark .markdown-preview-view tbody tr:hover {
+  background: var(--tb-row-hover) !important;
+  transition: background 0.2s ease;
+}
+
+/* ══════════════════════════════════════════════
+   CELDAS DE DATOS
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view td {
+  color: var(--tb-cell-text) !important;
+
+  /* Celdas espaciosas */
+  padding: 0.95rem 1.4rem !important;
+
+  border-bottom: 1px solid var(--tb-border) !important;
+  vertical-align: middle !important;
+  line-height: var(--tb-leading) !important;
+  font-size: var(--tb-size-cell) !important;
+}
+
+/* Separadores verticales entre celdas */
+.theme-dark .markdown-preview-view td + td {
+  border-left: 1px solid var(--tb-border-light) !important;
+}
+
+/* Primera columna — etiqueta / clave destacada */
+.theme-dark .markdown-preview-view td:first-child {
+  color: var(--tb-cell-first) !important;
+  font-weight: 500 !important;
+  padding-left: 1.5rem !important;
+  border-left: 3px solid transparent !important;
+  transition: border-color 0.2s ease;
+}
+
+/* Borde izquierdo de acento en primera celda al hacer hover */
+.theme-dark .markdown-preview-view tbody tr:hover td:first-child {
+  border-left-color: var(--tb-head-accent) !important;
+}
+
+/* Sin borde en la última fila */
+.theme-dark .markdown-preview-view tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* ══════════════════════════════════════════════
+   CONTENIDO DENTRO DE CELDAS
+   ══════════════════════════════════════════════ */
+
+/* Código inline dentro de tabla */
+.theme-dark .markdown-preview-view td code,
+.theme-dark .markdown-preview-view th code {
+  font-size: 0.85em !important;
+  background: #1a2030 !important;
+  color: #e6b96e !important;
+  border: 1px solid #30363d !important;
+  border-radius: 4px !important;
+  padding: 0.1em 0.4em !important;
+}
+
+/* Bold dentro de tabla */
+.theme-dark .markdown-preview-view td strong {
+  color: #e8edf8 !important;
+  font-weight: 700 !important;
+}
+
+/* Links dentro de tabla */
+.theme-dark .markdown-preview-view td a {
+  color: #79b8ff !important;
+  border-bottom: 1px solid rgba(121,184,255,0.28) !important;
+  text-decoration: none !important;
+}
+
+/* ══════════════════════════════════════════════
+   TABLA SIN HEADER (todo son <td>)
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view table:not(:has(thead)) td:first-child {
+  color: var(--tb-head-text) !important;
+  font-weight: 600 !important;
+  background: rgba(79,142,240,0.06) !important;
+}�

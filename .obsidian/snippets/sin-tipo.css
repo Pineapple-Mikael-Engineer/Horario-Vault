@@ -1,0 +1,192 @@
+/* ============================================================
+   OBSIDIAN SNIPPET: sin-tipo.css
+   Se aplica a notas que NO tienen la propiedad `tipo` en YAML
+   — Panel neutro / Nota general —
+   ============================================================ */
+
+/*
+   Obsidian no permite :not() sobre atributos data-* de forma
+   directa; la estrategia es definir un estilo base para TODAS
+   las notas de vista previa y luego los snippets de `tipos-panel.css`
+   sobreescriben esas variables cuando sí hay un tipo definido.
+
+   Este snippet por tanto actúa como la capa de "no hay tipo",
+   aplicando un diseño por defecto cálido y neutral en modo oscuro.
+*/
+
+/* ── Variables del panel neutro ── */
+.markdown-preview-view {
+  --panel-accent:     #94a3b8;
+  --panel-accent-2:   #64748b;
+  --panel-glow:       rgba(148, 163, 184, 0.10);
+  --panel-bg:         #111318;
+  --panel-surface:    #191c24;
+  --panel-border:     #2d3244;
+  --panel-text:       #dce1eb;
+  --panel-muted:      #64748b;
+  --panel-heading:    #cbd5e1;
+  --panel-tag-bg:     rgba(148, 163, 184, 0.10);
+  --panel-tag-border: #334155;
+  --panel-divider:    rgba(148, 163, 184, 0.15);
+  --panel-radius:     10px;
+  --panel-shadow:     0 2px 16px rgba(0,0,0,0.30), 0 1px 3px rgba(0,0,0,0.25);
+}
+
+/* ── Fondo general ── */
+.theme-dark .view-content {
+  background: var(--panel-bg) !important;
+}
+
+.theme-dark .markdown-preview-view {
+  background: var(--panel-bg) !important;
+  color: var(--panel-text) !important;
+  padding: 1.8rem 2.2rem !important;
+  line-height: 1.75;
+  font-size: 0.96rem;
+}
+
+/* ── Headings ── */
+.theme-dark .markdown-preview-view h1 {
+  color: var(--panel-heading) !important;
+  font-size: 1.75rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--panel-divider);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.theme-dark .markdown-preview-view h2 {
+  color: var(--panel-accent) !important;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--panel-accent);
+  margin-top: 1.8rem;
+  margin-bottom: 0.7rem;
+}
+
+.theme-dark .markdown-preview-view h3 {
+  color: var(--panel-accent-2) !important;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 1.4rem;
+  opacity: 0.85;
+}
+
+/* ── Texto ── */
+.theme-dark .markdown-preview-view p {
+  color: var(--panel-text) !important;
+  margin-bottom: 0.85rem;
+}
+
+/* ── Blockquote ── */
+.theme-dark .markdown-preview-view blockquote {
+  background: var(--panel-surface) !important;
+  border-left: 3px solid var(--panel-accent) !important;
+  border-radius: 0 var(--panel-radius) var(--panel-radius) 0 !important;
+  padding: 0.85rem 1.15rem !important;
+  margin: 1rem 0 !important;
+  color: var(--panel-text) !important;
+  box-shadow: var(--panel-shadow) !important;
+}
+
+/* ── Código inline ── */
+.theme-dark .markdown-preview-view :not(pre) > code {
+  background: var(--panel-surface) !important;
+  color: var(--panel-accent) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: 5px !important;
+  padding: 0.12em 0.4em !important;
+  font-size: 0.88em;
+}
+
+/* ── Bloque de código ── */
+.theme-dark .markdown-preview-view pre {
+  background: var(--panel-surface) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: var(--panel-radius) !important;
+  padding: 1.1rem 1.3rem !important;
+  box-shadow: var(--panel-shadow) !important;
+  margin: 1.1rem 0 !important;
+}
+
+/* ── Tablas ── */
+.theme-dark .markdown-preview-view th {
+  background: var(--panel-surface) !important;
+  color: var(--panel-accent) !important;
+  font-weight: 600;
+  padding: 0.65rem 0.9rem !important;
+  border-bottom: 2px solid var(--panel-border) !important;
+  font-size: 0.83rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.theme-dark .markdown-preview-view td {
+  padding: 0.6rem 0.9rem !important;
+  border-bottom: 1px solid var(--panel-divider) !important;
+  color: var(--panel-text) !important;
+}
+
+.theme-dark .markdown-preview-view tr:hovr td {
+  background: var(--panel-surface) !important;
+}
+
+/* ── Separador ── */
+.theme-dark .markdown-preview-view hr {
+  border: none !important;
+  height: 1px !important;
+  background: var(--panel-divider) !important;
+  margin: 1.8rem 0 !important;
+}
+
+/* ── Tags ── */
+.theme-dark .markdown-preview-view .tag {
+  background: var(--panel-tag-bg) !important;
+  color: var(--panel-accent) !important;
+  border: 1px solid var(--panel-tag-border) !important;
+  border-radius: 20px !important;
+  padding: 0.18em 0.7em !important;
+  font-size: 0.82em !important;
+}
+
+/* ── Frontmatter ── */
+.theme-dark .metadata-container {
+  background: var(--panel-surface) !important;
+  border: 1px solid var(--panel-border) !important;
+  border-radius: var(--panel-radius) !important;
+  padding: 0.7rem 1rem !important;
+  margin-bottom: 1.4rem !important;
+}
+
+.theme-dark .metadata-property-key {
+  color: var(--panel-muted) !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Scrollbar ── */
+.theme-dark .markdown-preview-view::-webkit-scrollbar { width: 5px; }
+.theme-dark .markdown-preview-view::-webkit-scrollbar-track { background: var(--panel-bg); }
+.theme-dark .markdown-preview-view::-webkit-scrollbar-thumb {
+  background: var(--panel-border);
+  border-radius: 3px;
+}
+
+/*
+   INSTRUCCIONES DE USO
+   ────────────────────────────────────────────────────────────
+   1. Guarda este archivo como "sin-tipo.css" en:
+      .obsidian/snippets/
+
+   2. En Obsidian: Ajustes → Apariencia → Fragmentos CSS
+      → activa "sin-tipo"
+
+   NOTA: Este snippet se aplica a TODAS las notas en modo oscuro
+   como estilo base. Los snippets específicos de tipo (ejercicio,
+   estudio, proyecto) sobreescriben estas variables cuando aplican.
+   ────────────────────────────────────────────────────────────
+*/e

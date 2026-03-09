@@ -1,0 +1,10 @@
+{
+  "cssTheme": "Blue Topaz",
+  "enabledCssSnippets": [
+    "global-theme",
+    "sin-tipo",
+    "tables",
+    "typography",
+    "tipos-panel"
+  ]
+}

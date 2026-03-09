@@ -1,0 +1,26 @@
+# === Sistema ===
+.DS_Store
+Thumbs.db
+
+# === Archivos temporales ===
+*.tmp
+*.log
+
+# === Backups de editores ===
+*~
+*.swp
+*.swo
+
+# === Obsidian workspace (depende del dispositivo) ===
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# === Cache de plugins ===
+.obsidian/cache
+.obsidian/workspace
+
+# === Archivos de sincronización si los usas ===
+.obsidian/sync.json
+
+# === Configuración local de plugins (opcional) ===
+.obsidian/plugins/*/data.json

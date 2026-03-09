@@ -1,0 +1,512 @@
+/* ============================================================
+   OBSIDIAN SNIPPET: global-theme.css
+   Mejoras globales para toda la interfaz de Obsidian
+   Modo oscuro refinado — tipografía, paneles, sidebar, UI
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   VARIABLES GLOBALES DE DISEÑO
+   ══════════════════════════════════════════════════════════ */
+.theme-dark {
+  /* Paleta base */
+  --color-bg-primary:       #0e1117;
+  --color-bg-secondary:     #151922;
+  --color-bg-tertiary:      #1c2030;
+  --color-bg-hover:         #232838;
+  --color-border:           #2a3045;
+  --color-border-light:     rgba(255,255,255,0.06);
+
+  /* Texto */
+  --color-text-primary:     #dce2ee;
+  --color-text-secondary:   #8b96b0;
+  --color-text-muted:       #556070;
+  --color-text-accent:      #7eb3f5;
+
+  /* Acento general */
+  --color-accent-primary:   #4e8ef0;
+  --color-accent-hover:     #6ba3f5;
+  --color-accent-subtle:    rgba(78, 142, 240, 0.12);
+
+  /* Sombras */
+  --shadow-sm:  0 1px 4px rgba(0,0,0,0.35);
+  --shadow-md:  0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,0.5);
+
+  /* Radios */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+
+  /* Fuente */
+  --font-text-size:         15.5px;
+  --font-text-line-height:  1.75;
+  --font-ui-size:           13.5px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   APP SHELL — Fondo y estructura general
+   ══════════════════════════════════════════════════════════ */
+.theme-dark body,
+.theme-dark .app-container {
+  background: var(--color-bg-primary) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* Workspace lateral */
+.theme-dark .workspace-split.mod-left-split,
+.theme-dark .workspace-split.mod-right-split {
+  background: var(--color-bg-secondary) !important;
+}
+
+/* Área central */
+.theme-dark .workspace-leaf-content {
+  background: var(--color-bg-primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BARRA DE TÍTULO Y TABS
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .workspace-tab-header-container {
+  background: var(--color-bg-secondary) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 0 0.5rem;
+}
+
+.theme-dark .workspace-tab-header {
+  background: transparent !important;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0 !important;
+  padding: 0.4rem 0.9rem !important;
+  color: var(--color-text-secondary) !important;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.theme-dark .workspace-tab-header:hover {
+  background: var(--color-bg-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.theme-dark .workspace-tab-header.is-active {
+  background: var(--color-bg-primary) !important;
+  color: var(--color-text-primary) !important;
+  border-top: 2px solid var(--color-accent-primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SIDEBAR — Explorador de archivos, búsqueda, etc.
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .nav-headr {
+  padding: 0.75rem 1rem !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+.theme-dark .nav-folder-title,
+.theme-dark .nav-file-title {
+  border-radius: var(--radius-sm) !important;
+  padding: 0.3rem 0.65rem !important;
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-ui-size) !important;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-dark .nav-folder-title:hover,
+.theme-dark .nav-file-title:hover {
+  background: var(--color-bg-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.theme-dark .nav-file-title.is-active {
+  background: var(--color-accent-subtle) !important;
+  color: var(--color-text-accent) !important;
+}
+
+.theme-dark .nav-folder-title-content {
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted) !important;
+}
+
+/* ── Indentación visual de archivos anidados ── */
+.theme-dark .nav-indentation-guide {
+  border-left: 1px solid var(--color-border-light) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BARRA DE HERRAMIENTAS Y RIBBON
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .side-dock-ribbon {
+  background: var(--color-bg-secondary) !important;
+  border-right: 1px solid var(--color-border) !important;
+  width: 44px !important;
+}
+
+.theme-dark .side-dock-ribbon-action {
+  color: var(--color-text-muted) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: color 0.15s, background 0.15s;
+}
+
+.theme-dark .side-dock-ribbon-action:hover {
+  color: var(--color-text-accent) !important;
+  background: var(--color-bg-hover) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BARRA DE ESTADO (status bar)
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .status-bar {
+  background: var(--color-bg-secondary) !important;
+  border-top: 1px solid var(--color-border) !important;
+  color: var(--color-text-muted) !important;
+  font-size: 0.78rem !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   EDITOR — Modo edición (CM6)
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .cm-editor {
+  background: var(--color-bg-primary) !important;
+}
+
+.theme-dark .cm-content {
+  color: var(--color-text-primary) !important;
+  caret-color: var(--color-accent-primary) !important;
+  font-size: var(--font-text-size) !important;
+  line-height: var(--font-text-line-height) !important;
+  padding: 1.5rem 2rem !important;
+}
+
+/* Línea activa sutil */
+.theme-dark .cm-activeLine {
+  background: rgba(255,255,255,0.025) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Selección de texto */
+.theme-dark .cm-selectionBackground,
+.theme-dark ::selection {
+  background: rgba(78, 142, 240, 0.25) !important;
+}
+
+/* Números de línea */
+.theme-dark .cm-lineNumbers .cm-gutterElement {
+  color: var(--color-text-muted) !important;
+  font-size: 0.78rem !important;
+  min-width: 2.5em;
+}
+
+/* ── Headings en el editor ── */
+.theme-dark .cm-header-1 { color: #e2e8f4 !important; font-size: 1.6em; font-weight: 700; }
+.theme-dark .cm-header-2 { color: #7eb3f5 !important; font-size: 1.3em; font-weight: 600; }
+.theme-dark .cm-header-3 { color: #94a3b8 !important; font-size: 1.1em; font-weight: 600; }
+
+/* ── Bold e italic ── */
+.theme-dark .cm-strong { color: #f0f4ff !important; font-weight: 700; }
+.theme-dark .cm-em     { color: #a5c8f5 !important; font-style: italic; }
+
+/* ── Código en editor ── */
+.theme-dark .cm-inline-code {
+  background: var(--color-bg-tertiary) !important;
+  color: #79c0ff !important;
+  border-radius: 4px !important;
+  padding: 0.1em 0.35em !important;
+}
+
+/* ── Links en editor ── */
+.theme-dark .cm-hmd-internal-link,
+.theme-dark .cm-url {
+  color: var(--color-accent-hover) !important;
+  text-decoration-color: rgba(78,142,240,0.4) !important;
+  text-decoration-line: underline;
+}
+
+/* ══════════════════════════════════════════════════════════
+   MODALES Y DIÁLOGOS
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .modal {
+  background: var(--color-bg-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 1.5rem !important;
+}
+
+.theme-dark .modal-title {
+  color: var(--color-text-primary) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 1rem !important;
+}
+
+.theme-dark .modal-close-button {
+  color: var(--color-text-muted) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-dark .modal-close-button:hover {
+  background: var(--color-bg-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BÚSQUEDA RÁPIDA (Command Palette & Quick switcher)
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .prompt {
+  background: var(--color-bg-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+  overflow: hidden;
+}
+
+.theme-dark .prompt-input {
+  background: var(--color-bg-tertiary) !important;
+  color: var(--color-text-primary) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 0.85rem 1.2rem !important;
+  font-size: 1rem !important;
+  border-radius: 0 !important;
+}
+
+.theme-dark .prompt-input::placeholder {
+  color: var(--color-text-muted) !important;
+}
+
+.theme-dark .suggestion-item {
+  padding: 0.6rem 1.2rem !important;
+  color: var(--color-text-secondary) !important;
+  border-radius: 0 !important;
+  font-size: var(--font-ui-size) !important;
+  transition: background 0.1s, color 0.1s;
+}
+
+.theme-dark .suggestion-item:hover,
+.theme-dark .suggestion-item.is-selected {
+  background: var(--color-accent-subtle) !important;
+  color: var(--color-text-accent) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   AJUSTES / SETTINGS
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .vertical-tab-header-group-title {
+  color: var(--color-text-muted) !important;
+  font-size: 0.75rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.theme-dark .vertical-tab-nav-item {
+  border-radius: var(--radius-sm) !important;
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-ui-size) !important;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-dark .vertical-tab-nav-item:hover {
+  background: var(--color-bg-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.theme-dark .vertical-tab-nav-item.is-active {
+  background: var(--color-accent-subtle) !important;
+  color: var(--color-text-accent) !important;
+  font-weight: 600 !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BOTONES GLOBALES
+   ══════════════════════════════════════════════════════════ */
+.theme-dark button.mod-cta {
+  background: var(--color-accent-primary) !important;
+  color: #fff !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+  transition: background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(78,142,240,0.3) !important;
+}
+
+.theme-dark button.mod-cta:hover {
+  background: var(--color-accent-hover) !important;
+  box-shadow: 0 4px 14px rgba(78,142,240,0.45) !important;
+}
+
+/* ── Botón estándar ── */
+.theme-dark button:not(.mod-cta):not(.clickable-icon) {
+  background: var(--color-bg-tertiary) !important;
+  color: var(--color-text-secondary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 0.88rem !important;
+  transition: background 0.15s, color 0.15s;
+}
+
+.theme-dark button:not(.mod-cta):not(.clickable-icon):hover {
+  background: var(--color-bg-hover) !important;
+  color: var(--color-text-primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   INPUTS Y TOGGLES
+   ══════════════════════════════════════════════════════════ */
+.theme-dark input[type="text"],
+.theme-dark input[type="search"],
+.theme-dark textarea {
+  background: var(--color-bg-tertiary) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.45rem 0.75rem !important;
+  font-size: var(--font-ui-size) !important;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.theme-dark input[type="text"]:focus,
+.theme-dark input[type="search"]:focus,
+.theme-dark textarea:focus {
+  border-color: var(--color-accent-primary) !important;
+  box-shadow: 0 0 0 2px rgba(78,142,240,0.2) !important;
+  outline: none !important;
+}
+
+.theme-dark .checkbox-container {
+  border-radius: 4px !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TOOLTIPS
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .tooltip {
+  background: var(--color-bg-hover) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: var(--shadow-md) !important;
+  font-size: 0.8rem !important;
+  padding: 0.35rem 0.75rem !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   SCROLLBARS GLOBALES
+   ══════════════════════════════════════════════════════════ */
+.theme-dark ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.theme-dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background: var(--color-border) !important;
+  border-radius: 3px;
+}
+
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+  background: #3a4260 !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BACKLINKING / NOTAS REFERENCIADAS
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .backlink-pane .search-result-file-title {
+  color: var(--color-text-accent) !important;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.theme-dark .backlink-pane .search-result-file-match {
+  color: var(--color-text-secondary) !important;
+  font-size: 0.82rem;
+  border-left: 2px solid var(--color-border) !important;
+  padding-left: 0.75rem !important;
+  margin: 0.3rem 0 !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   GRAPH VIEW
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .graph-view.color-fill {
+  color: var(--color-accent-primary) !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   MODO LECTURA — Tipografía global optimizada
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view {
+  font-size: var(--font-text-size) !important;
+  line-height: var(--font-text-line-height) !important;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* Links */
+.theme-dark .markdown-preview-view a {
+  color: var(--color-accent-hover) !important;
+  text-decoration-color: rgba(78,142,240,0.4) !important;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+}
+
+.theme-dark .markdown-preview-view a:hover {
+  color: #a0c8ff !important;
+  text-decoration-color: rgba(160,200,255,0.6) !important;
+}
+
+/* Internal wikilinks */
+.theme-dark .internal-link {
+  color: #a0c8ff !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid rgba(78,142,240,0.35) !important;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.theme-dark .internal-link:hover {
+  border-bottom-color: rgba(160,200,255,0.7) !important;
+}
+
+.theme-dark .is-unresolved {
+  color: var(--color-text-muted) !important;
+  border-bottom-style: dashed !important;
+}
+
+/* Texto marcado / highlight */
+.theme-dark mark {
+  background: rgba(250, 200, 50, 0.2) !important;
+  color: #fde68a !important;
+  border-radius: 3px !important;
+  padding: 0.05em 0.25em !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ANIMACIÓN SUAVE AL CAMBIAR DE NOTA
+   ══════════════════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/*
+   INSTRUCCIONES DE USO
+   ────────────────────────────────────────────────────────────
+   1. Guarda este archivo como "global-theme.css" en:
+      .obsidian/snippets/
+
+   2. En Obsidian: Ajustes → Apariencia → Fragmentos CSS
+      → activa "global-theme"
+
+   NOTA: Este snippet mejora la interfaz completa de Obsidian.
+   Se recomienda activarlo junto a "sin-tipo.css" y "tipos-panel.css"
+   para una experiencia completa y coherente.
+   ────────────────────────────────────────────────────────────
+*/e

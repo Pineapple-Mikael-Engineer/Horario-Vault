@@ -1,0 +1,144 @@
+/* ============================================================
+   OBSIDIAN SNIPPET: code-highlight.css
+   Mejoras para bloques de código e inline code:
+   fuente mono, colores de sintaxis, header decorativo.
+   ============================================================ */
+
+.theme-dark {
+  --co-font:        'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --co-size:        0.875rem;
+  --co-leading:     1.75;
+
+  --co-bg:          #161b22;
+  --co-bg-header:   #0d1117;
+  --co-border:      #30363d;
+  --co-text:        #c9d1d9;
+
+  /* Sintaxis */
+  --co-keyword:     #f97583;   /* if, return, const, import… */
+  --co-string:      #85e89d;   /* "cadena", 'texto', `template` */
+  --co-number:      #d2a679;   /* 42, 3.14 */
+  --co-comment:     #576070;   /* // comentario */
+  --co-function:    #79c0ff;   /* nombreFuncion() */
+  --co-variable:    #e3b341;   /* nombreVariable */
+  --co-type:        #c9d1d9;   /* Clases, tipos */
+  --co-operator:    #f0c674;   /* = + - && || */
+  --co-tag:         #7ee787;   /* <html>, <div> */
+  --co-attr:        #79c0ff;   /* attr="valor" */
+  --co-property:    #d2a679;   /* .propiedad */
+  --co-punct:       #8b949e;   /* , ; ( ) { } */
+  --co-regex:       #ffa657;   /* /regex/ */
+  --co-bool:        #ff7b72;   /* true, false, null */
+  --co-decorator:   #d2a8ff;   /* @decorator */
+  --co-inline-text: #e6b96e;   /* código inline */
+}
+
+/* ══════════════════════════════════════════════
+   CÓDIGO INLINE
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view :not(pre) > code {
+  font-family: var(--co-font) !important;
+  font-size: 0.875em !important;
+  background: #1a2030 !important;
+  color: var(--co-inline-text) !important;
+  border: 1px solid var(--co-border) !important;
+  border-radius: 5px !important;
+  padding: 0.15em 0.5em !important;
+  font-variant-ligatures: none;
+}
+
+/* ══════════════════════════════════════════════
+   BLOQUE DE CÓDIGO
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view pre {
+  background: var(--co-bg) !important;
+  border: 1px solid var(--co-border) !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  margin: 1.8rem 0 !important;
+  box-shadow:
+    0 6px 28px rgba(0,0,0,0.55),
+    0 1px 4px rgba(0,0,0,0.3) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header con semáforos */
+.theme-dark .markdown-preview-view pre::before {
+  content: '';
+  display: block;
+  height: 2.5rem;
+  background: var(--co-bg-header) !important;
+  border-bottom: 1px solid var(--co-border);
+  background-image:
+    radial-gradient(circle, #ff5f56 5.5px, transparent 5.5px),
+    radial-gradient(circle, #ffbd2e 5.5px, transparent 5.5px),
+    radial-gradient(circle, #27c93f 5.5px, transparent 5.5px) !important;
+  background-repeat: no-repeat;
+  background-position: 14px center, 30px center, 46px center;
+  background-size: 11px 11px, 11px 11px, 11px 11px;
+}
+
+/* El código en sí */
+.theme-dark .markdown-preview-view pre code {
+  display: block !important;
+  font-family: var(--co-font) !important;
+  font-size: var(--co-size) !important;
+  line-height: var(--co-leading) !important;
+  color: var(--co-text) !important;
+  padding: 1.3rem 1.6rem !important;
+  background: transparent !important;
+  border: none !important;
+  overflow-x: auto;
+  tab-size: 2;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar horizontal del bloque */
+.theme-dark .markdown-preview-view pre code::-webkit-scrollbar { height: 5px; }
+.theme-dark .markdown-preview-view pre code::-webkit-scrollbar-track { background: var(--co-bg); }
+.theme-dark .markdown-preview-view pre code::-webkit-scrollbar-thumb {
+  background: var(--co-border);
+  boder-radius: 3px;
+}
+
+/* ══════════════════════════════════════════════
+   TOKENS DE SINTAXIS — modo lectura (Prism)
+   ══════════════════════════════════════════════ */
+.theme-dark .markdown-preview-view pre .token.keyword              { color: var(--co-keyword) !important; font-style: italic; }
+.theme-dark .markdown-preview-view pre .token.string,
+.theme-dark .markdown-preview-view pre .token.template-string      { color: var(--co-string) !important; }
+.theme-dark .markdown-preview-view pre .token.number               { color: var(--co-number) !important; }
+.theme-dark .markdown-preview-view pre .token.comment              { color: var(--co-comment) !important; font-style: italic; }
+.theme-dark .markdown-preview-view pre .token.function             { color: var(--co-function) !important; }
+.theme-dark .markdown-preview-view pre .token.variable             { color: var(--co-variable) !important; }
+.theme-dark .markdown-preview-view pre .token.class-name,
+.theme-dark .markdown-preview-view pre .token.builtin              { color: var(--co-type) !important; font-weight: 600; }
+.theme-dark .markdown-preview-view pre .token.operator             { color: var(--co-operator) !important; }
+.theme-dark .markdown-preview-view pre .token.tag .token.tag       { color: var(--co-tag) !important; }
+.theme-dark .markdown-preview-view pre .token.attr-name            { color: var(--co-attr) !important; }
+.theme-dark .markdown-preview-view pre .token.property             { color: var(--co-property) !important; }
+.theme-dark .markdown-preview-view pre .token.punctuation          { color: var(--co-punct) !important; }
+.theme-dark .markdown-preview-view pre .token.regex                { color: var(--co-regex) !important; }
+.theme-dark .markdown-preview-view pre .token.boolean,
+.theme-dark .markdown-preview-view pre .token.null,
+.theme-dark .markdown-preview-view pre .token.undefined            { color: var(--co-bool) !important; font-style: italic; }
+.theme-dark .markdown-preview-view pre .token.decorator            { color: var(--co-decorator) !important; }
+
+/* ══════════════════════════════════════════════
+   TOKENS — modo edición (CodeMirror)
+   ══════════════════════════════════════════════ */
+.theme-dark .cm-s-obsidian .cm-keyword    { color: var(--co-keyword) !important; font-style: italic; }
+.theme-dark .cm-s-obsidian .cm-string     { color: var(--co-string) !important; }
+.theme-dark .cm-s-obsidian .cm-number     { color: var(--co-number) !important; }
+.theme-dark .cm-s-obsidian .cm-comment    { color: var(--co-comment) !important; font-style: italic; }
+.theme-dark .cm-s-obsidian .cm-def        { color: var(--co-function) !important; }
+.theme-dark .cm-s-obsidian .cm-variable   { color: var(--co-variable) !important; }
+.theme-dark .cm-s-obsidian .cm-variable-2 { color: #b0d0f0 !important; }
+.theme-dark .cm-s-obsidian .cm-operator   { color: var(--co-operator) !important; }
+.theme-dark .cm-s-obsidian .cm-property   { color: var(--co-property) !important; }
+.theme-dark .cm-s-obsidian .cm-atom       { color: var(--co-bool) !important; }
+.theme-dark .cm-s-obsidian .cm-tag        { color: var(--co-tag) !important; }
+.theme-dark .cm-s-obsidian .cm-attribute  { color: var(--co-attr) !important; }
+.theme-dark .cm-s-obsidian .cm-builtin    { color: var(--co-type) !important; font-weight: 600; }
+.theme-dark .cm-s-obsidian .cm-qualifier  { color: var(--co-decorator) !important; }r
